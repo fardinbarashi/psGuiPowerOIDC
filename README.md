@@ -107,7 +107,7 @@ This is expected. PowerOIDC reads `code`, `state`, `error` and `error_descriptio
 
 ### Browser extensions
 
-Extensions for **Chrome, Edge and Firefox** run the same 12 steps in the browser, with manual and automatic redirect capture and the same quick-fill buttons. See the [Browser extensions](https://github.com/fardinbarashi/psGuiPowerOIDC/tree/main/Browser%20extensions) folder. Web store links are coming.
+Extensions for **Chrome, Edge and Firefox** run the same 12 steps in the browser, with manual and automatic redirect capture and the same quick-fill buttons. See the [Browser extensions](https://github.com/fardinbarashi/psGuiPowerOIDC/tree/main/Browser%20extensions) folder.
 
 ---
 
@@ -132,7 +132,7 @@ Extensions for **Chrome, Edge and Firefox** run the same 12 steps in the browser
 
 ### Output
 
-Results are kept in memory and shown on the **Results** tab. The JSON export can include discovery and JWKS responses, the token response, ID token header and claims, UserInfo claims and the refreshed results.
+The JSON export can include discovery and JWKS responses, the token response, ID token header and claims, UserInfo claims and the refreshed results.
 
 > ⚠️ The tool can show client secrets, authorization codes, access tokens, ID tokens, refresh tokens and user claims. Handle screenshots and exports with care.
 
