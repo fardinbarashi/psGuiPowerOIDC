@@ -1,126 +1,62 @@
-# PowerOIDC
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/oidclogo.png" alt="PowerOIDC" width="360">
+</p>
 
-![](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/oidclogo.png)
+<h3 align="center">Test OpenID Connect flows locally from a Windows client</h3>
 
-# THIS IS STILL IN BETA
-```
- - Browser extensions
- - Android IDP app
- - IIS IDP App
-```
-# MANY THING IN THE README WILL BE CHANGED
+<p align="center">
+  <img src="https://img.shields.io/badge/PowerShell-7.x%20%7C%205.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 7.x | 5.1">
+  <img src="https://img.shields.io/badge/OpenID%20Connect-OIDC-F78C40?logo=openid&logoColor=white" alt="OpenID Connect">
+  <img src="https://img.shields.io/badge/browser-Chrome%20%7C%20Edge%20%7C%20Firefox-4285F4" alt="Chrome | Edge | Firefox">
+  <img src="https://img.shields.io/badge/version-3.1%20beta-orange" alt="Version 3.1 beta">
+</p>
+
+PowerOIDC is a PowerShell and XAML tool that runs a full 12-step OIDC test from the client machine. It is made for environments where online OIDC tools cannot be used because of network rules, firewalls or customer security policies. Test data stays inside the environment and results can be exported as JSON.
+
+> **Beta.** Browser extensions, an Android IdP app and an IIS IdP app are in progress.
+
+![Configuration](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/1.jpg)
 
 ---
 
-PowerOIDC is a local PowerShell/XAML tool for testing OpenID Connect (OIDC) flows from a Windows client.
-The tool was created for environments where external online OIDC testing tools are not always available or appropriate to use, for example due to strict network rules, firewall restrictions, customer security policies, or isolated environments.
-Instead of relying on web-based tools, PowerOIDC runs locally and helps validate the most common parts of an OIDC integration directly from the client machine.
+## Contents
 
-## Table of contents
+| Get started | How-to guides | Reference |
+|---|---|---|
+| [Features](#features) | [Manual authorization code flow](#manual-authorization-code-flow) | [Test steps](#test-steps) |
+| [Requirements](#requirements) | [Browser extensions](#browser-extensions) | [Output](#output) |
+| [Quick start](#quick-start) | | [Changelog](#changelog) |
 
-- [News](#news)
-- [Why this tool exists](#why-this-tool-exists)
-- [Security notes](#security-notes)
-- [Features](#features)
-- [How it works](#how-it-works)
-- [Screenshots](#screenshots)
-- [Requirements](#requirements)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Manual authorization code flow](#manual-authorization-code-flow)
-- [Test steps](#test-steps)
-- [Output](#output)
-- [Browser extensions](#browser-extensions)
-
-## News
-
-### 3.1
-- **Auth0 / Google / OAuth.tools quick-fill buttons** on the Configuration tab (desktop GUI and browser extensions) that load the openidconnect.net and oauth.tools (Curity demo) playground defaults with one click.
-- **Browser extensions** for **Chrome, Edge and Firefox** running the same 12-step flow. See [Browser extensions](#browser-extensions).
-
-### Beta 3.0
-- The XAML and each function moved to their own files.
-- The tool was split into UI / Functions / Config / Logs (modular layout).
-
-## Why this tool exists
-In many customer environments, using public online OIDC debugging tools is not possible. The client network may block external services, or security policies may prevent sending configuration details, tokens, or identity-related data to third-party websites.
-PowerOIDC was built to make troubleshooting easier in those situations.
-It allows the user to run the OIDC test locally, keep the test data inside the environment, and export structured JSON output for further analysis.
-
-## Security notes
-```
-The tool may display sensitive data such as:
-- Client secrets
-- Authorization codes
-- Access tokens
-- ID tokens
-- Refresh tokens
-- User claims
-```
+---
 
 ## Features
-PowerOIDC can help test and inspect:
-```
-- OIDC discovery metadata
-- JWKS endpoint availability
-- Authorization URL generation
-- Authorization Code Flow
-- Manual authorization code handling
-- Token endpoint exchange
-- ID token decoding
-- ID token header and claims
-- UserInfo endpoint
-- Refresh token flow
-- Refreshed ID token claims
-- Refreshed UserInfo response
-- Optional old refresh token reuse check
-- JSON export of test results
-- Quick-fill buttons (Auth0 / Google / OAuth.tools) for the openidconnect.net and oauth.tools playgrounds
-```
 
-## How it works
-PowerOIDC uses a graphical interface built with PowerShell and WPF.
-The user provides the required OIDC configuration:
-```
-- Client ID
-- Client Secret
-- Issuer URL
-- Redirect URI
-- Scope
-```
-For quick testing you can also click the **Auth0** or **Google** button on the
-Configuration tab (or **OAuth.tools** for the Curity demo) to load playground defaults instead of
-typing the values by hand.
+| Feature | What you get |
+|---|---|
+| **Endpoint checks** | Discovery metadata and JWKS availability |
+| **Authorization Code Flow** | URL generation, sign-in, code capture and token exchange |
+| **Token inspection** | ID token header and claims, UserInfo |
+| **Refresh flow** | Refresh token, refreshed claims and an optional reuse check |
+| **Redirect modes** | Manual paste or automatic capture with a local listener |
+| **Quick-fill** | Auth0, Google and OAuth.tools test configurations with one click |
+| **Export** | Copy or export the results as JSON |
 
-The tool then performs a step-by-step validation of the OIDC flow.
-For the authorization step, PowerOIDC supports two redirect modes, selectable on the Configuration tab:
-
-- **Manual paste** (default) — the tool opens the authorization URL in the browser. After login, the user copies the redirected URL containing the authorization code and pastes it back into the application. This needs no local HTTP listener, which can be blocked or restricted in some environments, and works with any registered redirect URI.
-- **Automatic capture** — PowerOIDC starts a local `HttpListener` on the redirect URI, opens the authorization URL, and captures the code itself when the provider redirects back. This mirrors the browser extension's automatic mode and requires an `http://localhost:<port>/...` redirect URI.
-
-## Screenshots
-### 1. Configuration
-![Configuration](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/1.jpg)
-
-### 2. Test view
-![Test view](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/2.jpg)
-
-### 3. Manual authorization flow
-![Manual authorization flow](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/2.1.jpg)
-
-### 4. Results
-![Results](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/3.jpg)
+---
 
 ## Requirements
-Recommended:
-- Windows
-- PowerShell 7.x
-Minimum:
-- Windows PowerShell 5.1
 
-## Configuration
-The tool expects configuration files under the `Settings` folder.
-Example `oidcConfig.json`:
+| Component | Requirement |
+|---|---|
+| **OS** | Windows |
+| **PowerShell** | PowerShell 7.x (recommended) or Windows PowerShell 5.1 |
+
+---
+
+## Quick start
+
+**1. Download** the repository.
+
+**2. Configure** the client in the GUI or in `Settings/oidcConfig.json`, or click **Auth0**, **Google** or **OAuth.tools** to load test values.
 
 ```json
 {
@@ -132,78 +68,86 @@ Example `oidcConfig.json`:
 }
 ```
 
-## Usage
-1. Clone or download the repository.
-2. Update the OIDC configuration in the GUI or in `Settings/oidcConfig.json`.
-   (Or click **Auth0** / **Google** on the Configuration tab to load test defaults.)
-3. Run the script:
+**3. Start the tool**
+
 ```powershell
 ./powerOIDCv3.1.ps1
 ```
-4. Open the **Configuration** tab and verify the values.
-5. Go to the **Test** tab.
-6. Click **Start Full Test**.
-7. When the browser opens, sign in to the OIDC provider.
-8. After login, copy the full redirected URL from the browser address bar.
-9. Paste the URL back into the PowerOIDC dialog.
-10. Review the test results in the GUI.
-11. Export the result as JSON if needed.
 
-## Manual authorization code flow
-During the authorization step, the browser may redirect to a local URL such as:
+**4. Run the test**
+
+Open the **Test** tab, click **Start Full Test** and sign in when the browser opens.
+
+![Test view](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/2.jpg)
+
+**5. Review the results** on the **Results** tab and export them as JSON if needed.
+
+![Results](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/3.jpg)
+
+---
+
+## How-to guides
+
+### Manual authorization code flow
+
+| Mode | How it works |
+|---|---|
+| **Manual paste** (default) | PowerOIDC opens the authorization URL. After sign-in, copy the redirected URL from the address bar and paste it into PowerOIDC. No local listener is needed |
+| **Automatic capture** | PowerOIDC listens on the redirect URI and captures the code. Requires an `http://localhost:<port>/` redirect URI |
+
+The browser may show an error page after sign-in, for example:
+
 ```text
 http://localhost:44300/signin-oidc?code=AUTHORIZATION_CODE&state=STATE_VALUE
 ```
-If no local web server is listening, the browser may show an error page. That is expected.
-The important part is the URL in the browser address bar. Copy the full URL and paste it into PowerOIDC.
-PowerOIDC will extract:
-- `code`
-- `state`
-- `error`
-- `error_description`
-If the full redirect URL is provided, the tool can also validate that the returned `state` matches the generated state value.
 
-## Test steps
-The test flow includes the following sections:
-```
-1. Configuration validation
-2. Discovery endpoint test
-3. JWKS endpoint test
-4. Authorization URL generation
-5. Manual browser login and authorization code capture
-6. Token exchange
-7. ID token decoding and claim validation
-8. UserInfo endpoint test
-9. Refresh token test
-10. Refreshed ID token decoding
-11. UserInfo test with refreshed access token
-12. Old refresh token reuse test
-```
-## Output
-PowerOIDC stores the test results in memory during the run and displays the output in the **Results** tab.
-The output can be copied or exported as JSON.
-The JSON output may include:
-```
-- Discovery response
-- JWKS response
-- Token response
-- ID token header
-- ID token claims
-- UserInfo claims
-- Refresh token response
-- Refreshed ID token claims
-- Refreshed UserInfo claims
-```
-----
-## Browser extensions
+This is expected. PowerOIDC reads `code`, `state`, `error` and `error_description` from the URL and checks that `state` matches.
 
-PowerOIDC is also available as browser extensions for **Chrome, Edge and Firefox**
-that run the same 12-step verification flow inside the browser, with **manual paste**
-and **automatic** redirect capture, plus the same **Auth0 / Google** quick-fill buttons.
+![Manual authorization flow](https://raw.githubusercontent.com/fardinbarashi/psGuiPowerOIDC/refs/heads/main/githubRepoContentDeleteIfYouWant/IMG/2.1.jpg)
 
-They live under the [Browser extensions](https://github.com/fardinbarashi/psGuiPowerOIDC/tree/main/Browser%20extensions) folder — see the README there for full details.
+### Browser extensions
 
-Quick link: ![link](https://github.com/fardinbarashi/psGuiPowerOIDC/tree/main/Browser%20extensions)
+Extensions for **Chrome, Edge and Firefox** run the same 12 steps in the browser, with manual and automatic redirect capture and the same quick-fill buttons. See the [Browser extensions](https://github.com/fardinbarashi/psGuiPowerOIDC/tree/main/Browser%20extensions) folder. Web store links are coming.
 
-**Links to the web stores coming soon.**
+---
 
+## Reference
+
+### Test steps
+
+| # | Step |
+|---|---|
+| 1 | Configuration validation |
+| 2 | Discovery endpoint |
+| 3 | JWKS endpoint |
+| 4 | Authorization URL generation |
+| 5 | Browser sign-in and code capture |
+| 6 | Token exchange |
+| 7 | ID token decoding and claim validation |
+| 8 | UserInfo endpoint |
+| 9 | Refresh token |
+| 10 | Refreshed ID token decoding |
+| 11 | UserInfo with refreshed access token |
+| 12 | Old refresh token reuse |
+
+### Output
+
+Results are kept in memory and shown on the **Results** tab. The JSON export can include discovery and JWKS responses, the token response, ID token header and claims, UserInfo claims and the refreshed results.
+
+> ⚠️ The tool can show client secrets, authorization codes, access tokens, ID tokens, refresh tokens and user claims. Handle screenshots and exports with care.
+
+### Changelog
+
+**3.1**
+- Quick-fill buttons for Auth0, Google and OAuth.tools
+- Browser extensions for Chrome, Edge and Firefox
+
+**3.0 beta**
+- XAML and each function moved to separate files
+- Split into UI, Functions, Config and Logs
+
+---
+
+<p align="center">
+  Made by <a href="https://www.linkedin.com/in/fardin-barashi-a56310a2/">Fardin Barashi</a> · <a href="LICENSE">License</a>
+</p>
